@@ -357,7 +357,7 @@
             <div class="logo">.NET<span>FORTUNE</span></div>
             <div class="balance-container">
                 <div class="balance">
-                    BALANCE: $<span class="balance-amount" id="balance">10.00</span>
+                    BALANCE: Points<span class="balance-amount" id="balance">10.00</span>
                 </div>
                 <button class="btn btn-secondary" id="reset-btn">Reset</button>
             </div>
@@ -396,11 +396,11 @@
                     </div>
                     <div class="stat-item">
                         <div class="stat-label">Total Won</div>
-                        <div class="stat-value" id="total-won">$0.00</div>
+                        <div class="stat-value" id="total-won">Points0.00</div>
                     </div>
                     <div class="stat-item">
                         <div class="stat-label">Biggest Win</div>
-                        <div class="stat-value" id="biggest-win">$0.00</div>
+                        <div class="stat-value" id="biggest-win">Points0.00</div>
                     </div>
                 </div>
             </div>
@@ -411,7 +411,7 @@
         <div class="modal-content">
             <h2 class="modal-title" id="result-title">You Won!</h2>
             <p class="modal-message" id="result-message">You successfully cashed out before hitting a bomb!</p>
-            <div class="win-amount" id="win-amount">+$0.00</div>
+            <div class="win-amount" id="win-amount">+Points0.00</div>
             <button class="btn btn-primary" id="play-again-btn">Play Again</button>
         </div>
     </div>
@@ -420,7 +420,7 @@
         <div class="modal-content">
             <h2 class="modal-title">Boom! You Lost</h2>
             <p class="modal-message">You revealed a bomb and lost your bet. Better luck next time!</p>
-            <div class="lose-amount" id="lose-amount">-$0.00</div>
+            <div class="lose-amount" id="lose-amount">-Points0.00</div>
             <button class="btn btn-primary" id="try-again-btn">Try Again</button>
         </div>
     </div>
@@ -490,8 +490,8 @@
             elements.betAmount.value = gameState.betAmount.toFixed(2);
             elements.multiplier.textContent = gameState.multiplier.toFixed(2) + 'x';
             elements.gamesPlayed.textContent = gameState.gamesPlayed;
-            elements.totalWon.textContent = '$' + gameState.totalWon.toFixed(2);
-            elements.biggestWin.textContent = '$' + gameState.biggestWin.toFixed(2);
+            elements.totalWon.textContent = 'Points' + gameState.totalWon.toFixed(2);
+            elements.biggestWin.textContent = 'Points' + gameState.biggestWin.toFixed(2);
         }
 
         // Generate empty game board
@@ -630,10 +630,10 @@
                     gameState.biggestWin = winAmount;
                 }
                 
-                elements.winAmount.textContent = '+$' + winAmount.toFixed(2);
+                elements.winAmount.textContent = '+Points' + winAmount.toFixed(2);
                 elements.resultModal.classList.add('active');
             } else {
-                elements.loseAmount.textContent = '-$' + gameState.betAmount.toFixed(2);
+                elements.loseAmount.textContent = '-Points' + gameState.betAmount.toFixed(2);
                 elements.loseModal.classList.add('active');
             }
             
